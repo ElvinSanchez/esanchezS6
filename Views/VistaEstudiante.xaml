@@ -10,13 +10,13 @@
             Spacing="20">
             
             <Label
-                Text="SEMANA 6"
+                Text="SEMANA 6 y SEMANA 7"
                 VerticalOptions="Center" 
                 HorizontalOptions="Center"
                 FontAttributes="Bold"
                 TextColor="Red"
                 FontSize="20"/>
-            
+
             <Image
                 Source="uisrael.jpg"
                 WidthRequest="250">
@@ -42,7 +42,7 @@
                 <Label Grid.Column="3" Text="Edad" FontAttributes="Bold"/>
             </Grid>
 
-            <ListView x:Name="lvEstudiante">
+            <ListView x:Name="lvEstudiante" ItemSelected="lvEstudiante_ItemSelected">
                 <ListView.ItemTemplate>
                     <DataTemplate>
                         <ViewCell>
@@ -63,7 +63,14 @@
                         </ViewCell>
                     </DataTemplate>
                 </ListView.ItemTemplate>
-            </ListView>        
+            </ListView>
+
+            <Button
+                x:Name="btnAgregar"
+                Text="AGREGAR ESTUDIANTE"
+                FontAttributes="Bold"
+                Clicked="btnAgregar_Clicked">                
+            </Button>
 
         </VerticalStackLayout>
     </ScrollView>

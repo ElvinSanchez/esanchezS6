@@ -7,7 +7,7 @@ namespace esanchezS6.Views;
 
 public partial class VistaEstudiante : ContentPage
 {
-	private const string URL = "http://10.2.14.251/moviles/wsestudiante.php";
+	private const string URL = "http://192.168.10.102/moviles/wsestudiante.php";
 	private readonly HttpClient cliente = new HttpClient();
 	private ObservableCollection <Estudiante> _Estudiantes;
 
@@ -24,4 +24,15 @@ public partial class VistaEstudiante : ContentPage
 		InitializeComponent();
 		mostrar();
 	}
+
+    private void btnAgregar_Clicked(object sender, EventArgs e)
+    {
+		Navigation.PushAsync(new Views.vistaAgregar());
+    }
+
+    private void lvEstudiante_ItemSelected(object sender, SelectedItemChangedEventArgs e)
+    {
+		var ObjEstudiante = (Estudiante)e.SelectedItem;
+		Navigation.PushAsync(new Views.vistaActua_Elim(ObjEstudiante));
+    }
 }

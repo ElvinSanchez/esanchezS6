@@ -9,7 +9,7 @@
 
         protected override Window CreateWindow(IActivationState? activationState)
         {
-            return new Window(new Views.VistaEstudiante());
+            return new Window(new NavigationPage (new Views.VistaEstudiante()));
         }
     }
 }
